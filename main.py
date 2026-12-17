@@ -14,8 +14,8 @@ const fs = require("fs");
 const input = fs.readFileSync(0, "utf8").trim();
 const records = input ? JSON.parse(input) : [];
 
-// One pass: index by id, but never overwrite — the first
-// record seen for an id is the one that survives.
+// One pass: index by id, but never overwrite an entry —
+// first record seen for an id wins, duplicates are dropped.
 const firstById = new Map();
 for (const record of records) {
   if (!firstById.has(record.id)) {
